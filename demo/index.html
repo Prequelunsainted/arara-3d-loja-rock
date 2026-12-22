@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arara 3D · demonstração</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { height: 100svh; display: grid; grid-template-rows: 1fr auto; background: #0b0a0a; color: #efe9dc; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; }
+  #arara { position: relative; min-height: 0; }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #gl.mao { cursor: pointer; }
+  .texto { position: absolute; left: 32px; top: 28px; pointer-events: none; }
+  h1 { font-size: 22px; font-weight: 700; }
+  #dica { color: #b3aca0; }
+  #previa { margin-top: 12px; min-height: 24px; color: #ff5a4d; font-weight: 600; }
+  #fichas { display: flex; gap: 8px; overflow-x: auto; padding: 14px 32px 18px; }
+  #fichas button { flex: none; font: 500 14px/1 system-ui, sans-serif; color: #d8d1c4; background: #161313; border: 1px solid #332e2c; border-radius: 8px; padding: 11px 12px; cursor: pointer; }
+  #fichas button[aria-pressed="true"] { background: #d4201a; border-color: #d4201a; color: #fff; }
+  #fichas button:focus-visible { outline: 2px solid #efe9dc; outline-offset: 2px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main id="arara">
+  <canvas id="gl"></canvas>
+  <div class="texto"><h1>Arara 3D</h1><p id="dica"></p><p id="previa" aria-live="polite"></p></div>
+</main>
+<div id="fichas" role="group" aria-label="Escolher camiseta"></div>
+<script type="module" src="arara.js"></script>
+</body>
+</html>
